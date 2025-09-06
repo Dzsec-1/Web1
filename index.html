@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juice Shop - Jus de fruits frais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-glass-whiskey"></i>
+                    <span>Juice Shop</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Accueil</a></li>
+                    <li><a href="#products" class="nav-link">Nos Jus</a></li>
+                    <li><a href="#about" class="nav-link">À propos</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="cart-container">
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Jus de fruits frais</h1>
+            <p class="hero-subtitle">100% naturels, pressés à froid pour préserver tous les nutriments</p>
+            <button class="cta-btn" onclick="scrollToProducts()">
+                Découvrir nos jus
+                <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="images/juices/orange.png" alt="Jus d'orange frais" class="hero-juice">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Nos Jus de Fruits</h2>
+            <p class="section-subtitle">Une sélection de jus frais préparés avec amour</p>
+            
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="agrumes">Agrumes</button>
+                <button class="filter-btn" data-filter="fruits-rouges">Fruits rouges</button>
+                <button class="filter-btn" data-filter="exotiques">Exotiques</button>
+                <button class="filter-btn" data-filter="smoothies">Smoothies</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Passion</h2>
+                    <p>Chez Juice Shop, nous croyons que la nature offre les meilleurs ingrédients. Nos jus sont préparés quotidiennement avec des fruits soigneusement sélectionnés, sans conservateurs ni additifs artificiels.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>100% Naturel</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-snowflake"></i>
+                            <span>Pressé à froid</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Fait avec amour</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="images/juices/berry_smoothie.jpg" alt="Smoothie aux fruits rouges">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Votre Panier</h3>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be loaded dynamically -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: <span id="cartTotal">0.00€</span></strong>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    Passer commande
+                    <i class="fas fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="order-modal" id="orderModal">
+        <div class="order-content">
+            <div class="order-header">
+                <h3>Finaliser votre commande</h3>
+                <button class="close-order" id="closeOrder">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="order-form" id="orderForm">
+                <div class="form-group">
+                    <label for="customerName">Nom complet</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" name="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Téléphone</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Adresse de livraison</label>
+                    <textarea id="customerAddress" name="customerAddress" rows="3" required></textarea>
+                </div>
+                <div class="order-summary">
+                    <h4>Récapitulatif de commande</h4>
+                    <div id="orderSummary"></div>
+                    <div class="order-total">
+                        <strong>Total: <span id="orderTotal">0.00€</span></strong>
+                    </div>
+                </div>
+                <button type="submit" class="submit-order-btn">
+                    Confirmer la commande
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Commande confirmée !</h3>
+            <p>Merci pour votre commande. Vous recevrez un email de confirmation sous peu.</p>
+            <button class="close-success" onclick="closeSuccessMessage()">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Juice Shop</h4>
+                    <p>Des jus de fruits frais et naturels pour votre bien-être quotidien.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +229 01 55 72 48 00</p>
+                    <p><i class="fas fa-envelope"></i> contact@juiceshop.bj</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Juice Shop. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
